@@ -64,7 +64,7 @@ export const targets: Target[] = [
     versionOf: '@effect/ui',
     // not on npm yet: installed from the pkg.pr.new snapshot of this commit
     // (see apps/effect-ui/package.json), whose own version is 0.0.0
-    version: '33dbab6',
+    version: '9a74c82',
     cwd: 'apps/effect-ui',
     // prerendered files; see bench/src/static-server.ts
     start: 'node ../../bench/src/static-server.ts dist/client {port}',

@@ -35,10 +35,11 @@ test('version specs keep their prefix, and the Effect snapshot keeps its URL', (
 
 test('the Effect UI sha in targets.ts round-trips', () => {
   const source = readFileSync(new URL('./targets.ts', import.meta.url), 'utf8')
-  assert.equal(effectVersionIn(source), '33dbab6')
+  const sha = effectVersionIn(source)
+  assert.match(sha, /^[0-9a-f]{7,40}$/)
   const next = replaceEffectVersion(source, 'abc1234')
   assert.equal(effectVersionIn(next), 'abc1234')
-  assert.equal(next.includes("version: '33dbab6'"), false)
+  assert.equal(next.includes(`version: '${sha}'`), false)
 })
 
 test('axes leave headroom above the largest point', () => {
@@ -138,8 +139,11 @@ test('the README history section matches history.json, and a refresh keeps the c
   assert.match(next, /Things worth noticing/)
   assert.match(next, /<!-- history:start -->/)
   assert.match(next, /<!-- results-table:start -->/)
-  assert.match(next, /Run on 2026-11-27 \(darwin, Node v24.21.0, Chromium 156.0.8078.4\)/)
-  assert.match(next, /chart\.png\?v=2026-11-27/)
+  const date = latest.date.slice(0, 10)
+  const env = latest.environment
+  const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  assert.match(next, new RegExp(`Run on ${date} \\(${env.platform}, Node ${escapeRegExp(env.node)}, Chromium ${escapeRegExp(env.chromium)}\\)`))
+  assert.match(next, new RegExp(`chart\\.png\\?v=${date}`))
 })
 
 test('recovered git history keeps the current run and the incomparable first run', () => {
