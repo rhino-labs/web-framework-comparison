@@ -78,12 +78,32 @@ function versionFor(pin: Pin, currentSpec: string): string {
 }
 
 async function latestEffectSha(): Promise<string> {
-  const response = await fetch('https://api.github.com/repos/Effect-TS/ui/commits?per_page=1', {
-    headers: { accept: 'application/vnd.github+json', 'user-agent': 'web-framework-comparison' },
+  const headers: Record<string, string> = {
+    accept: 'application/vnd.github+json',
+    'user-agent': 'web-framework-comparison',
+  }
+  const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN
+  if (token) headers.authorization = `Bearer ${token}`
+
+  try {
+    const response = await fetch('https://api.github.com/repos/Effect-TS/ui/commits?per_page=1', { headers })
+    if (response.ok) {
+      const commits = (await response.json()) as { sha?: string }[]
+      const sha = commits[0]?.sha?.slice(0, 7)
+      if (sha) return sha
+    } else {
+      console.warn(`Effect-TS/ui commits returned ${response.status}; falling back to git ls-remote`)
+    }
+  } catch (error) {
+    console.warn(`Effect-TS/ui commit lookup failed (${String(error)}); falling back to git ls-remote`)
+  }
+
+  const result = spawnSync('git', ['ls-remote', 'https://github.com/Effect-TS/ui.git', 'HEAD'], {
+    cwd: root,
+    encoding: 'utf8',
   })
-  if (!response.ok) throw new Error(`Effect-TS/ui commits returned ${response.status}`)
-  const commits = (await response.json()) as { sha?: string }[]
-  const sha = commits[0]?.sha?.slice(0, 7)
+  if (result.status !== 0) throw new Error(`could not resolve Effect-TS/ui HEAD\n${result.stderr}`)
+  const sha = result.stdout.trim().split(/\s+/)[0]?.slice(0, 7)
   if (!sha) throw new Error('Effect-TS/ui returned no commits')
   return sha
 }

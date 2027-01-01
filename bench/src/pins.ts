@@ -190,9 +190,8 @@ export function withPrefix(spec: string, version: string): string {
 /** Latest version, written the way the current spec is written (exact, ^, or ~). */
 export function specFor(current: string, version: string, kind?: Pin['kind']): string {
   if (kind === 'effect-snapshot') {
-    const next = current.replace(/@[0-9a-f]{7,40}$/, `@${version}`)
-    if (next === current) throw new Error(`could not find a commit sha in ${current}`)
-    return next
+    if (!/@[0-9a-f]{7,40}$/.test(current)) throw new Error(`could not find a commit sha in ${current}`)
+    return current.replace(/@[0-9a-f]{7,40}$/, `@${version}`)
   }
   return withPrefix(current, version)
 }
@@ -223,9 +222,8 @@ export function effectVersionIn(source: string): string {
 }
 
 export function replaceEffectVersion(source: string, sha: string): string {
-  const next = source.replace(/(id:\s*'effect-ui'[\s\S]*?version:\s*')([0-9a-f]+)(')/, `$1${sha}$3`)
-  if (next === source) throw new Error('could not find the Effect UI version pin in bench/src/targets.ts')
-  return next
+  effectVersionIn(source)
+  return source.replace(/(id:\s*'effect-ui'[\s\S]*?version:\s*')([0-9a-f]+)(')/, `$1${sha}$3`)
 }
 
 /** The fairness note in the README names the snapshot commit and the day it was pinned. */
