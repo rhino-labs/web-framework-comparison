@@ -8,7 +8,7 @@ set of interactive widgets (312 client components in total). A Playwright
 harness measures each production build: JS and CSS requests per page, JS
 weight, and LCP and INP on a throttled 4G phone.
 
-![chart](bench/results/chart.png?v=2026-12-01)
+![chart](bench/results/chart.png?v=2027-01-01)
 
 The bars are a single run. The chart below is every committed run of that
 measurement, so a line moving up is a framework getting heavier or slower and
@@ -25,7 +25,7 @@ was still six content pages, responses were not re-gzipped to one level, and
 Foldkit served its home page for every path (see [Corrections](#corrections)).
 
 <!-- history:start -->
-![Each framework across committed runs](bench/results/history.png?v=2026-12-01)
+![Each framework across committed runs](bench/results/history.png?v=2027-01-01)
 
 | Run (UTC) | Next.js | Vinext | TanStack Start | React Router | Astro | Effect UI | Xote | Foldkit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -35,13 +35,14 @@ Foldkit served its home page for every path (see [Corrections](#corrections)).
 | 2026-10-27 02:10 | 16.4.3 | 1.3.1 | 1.169.4 | 8.5.0 | 7.4.2 | — | 7.1.0 | 0.169.0 |
 | 2026-11-27 01:12 | 16.4.6 | 1.4.7 | 1.169.7 | 8.5.3 | 7.4.13 | 33dbab6 | 7.2.0 | — |
 | 2026-12-01 17:04 | 16.4.6 | 1.4.7 | 1.170.0 | 8.5.3 | 7.4.13 | 9a74c82 | 7.2.0 | — |
+| 2027-01-01 16:26 | 16.5.3 | 1.4.9 | 1.170.3 | 8.5.5 | 7.5.8 | 9a74c82 | 7.3.1 | — |
 
 Vector copy: [`bench/results/history.svg`](bench/results/history.svg).
 <!-- history:end -->
 
 ## Latest results
 
-Run on 2026-12-01 (linux, Node v24.23.0, Chromium 159.0.8154.6), every
+Run on 2027-01-01 (linux, Node v24.24.0, Chromium 161.0.8219.4), every
 server behind the same local HTTP/2 + gzip proxy. Averages over 10 pages.
 Requests and weight are the mean of 3 cold loads and exclude prefetching
 (see [What is measured](#what-is-measured)). LCP and INP are the median of
@@ -51,17 +52,17 @@ rounds that alternate between the frameworks.
 <!-- results-table:start -->
 | Framework | JS requests | CSS requests | JS (gzip) | LCP | INP while loading | INP after load | Prefetched JS | Data requests |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Next.js 16.4.6 | 6.3 | 3.0 | 139 KiB | 477 ms | 176 ms | 32 ms | +2.9 (+6 KiB) | 27.2 |
-| Vinext 1.4.7 | 9.2 | 5.2 | 157 KiB | 412 ms | 46 ms | 36 ms | +4.0 (+6 KiB) | 12.7 |
-| TanStack Start 1.170.0 | 2.9 | 3.2 | 122 KiB | 400 ms | 122 ms | 33 ms | 0 | 0 |
-| React Router 8.5.3 | 6.9 | 4.2 | 120 KiB | 429 ms | 162 ms | 35 ms | 0 | 1.0 |
-| Astro 7.4.13 | 16.6 | 0 | 73 KiB | 256 ms | 34 ms | 40 ms | 0 | 0 |
-| Effect UI 9a74c82 | 2.2 | 2.2 | 152 KiB | 398 ms | 215 ms | 35 ms | 0 | 0 |
-| Xote 7.2.0 | 1.0 | 1.0 | 74 KiB | 425 ms | 149 ms | 32 ms | 0 | 0 |
+| Next.js 16.5.3 | 6.3 | 3.0 | 141 KiB | 508 ms | 166 ms | 47 ms | +2.9 (+6 KiB) | 27.2 |
+| Vinext 1.4.9 | 9.2 | 5.2 | 155 KiB | 457 ms | 31 ms | 48 ms | +4.0 (+6 KiB) | 12.7 |
+| TanStack Start 1.170.3 | 2.9 | 3.2 | 124 KiB | 433 ms | 118 ms | 46 ms | 0 | 0 |
+| React Router 8.5.5 | 6.9 | 4.2 | 120 KiB | 468 ms | 162 ms | 47 ms | 0 | 1.0 |
+| Astro 7.5.8 | 16.6 | 0 | 73 KiB | 294 ms | 14 ms | 50 ms | 0 | 0 |
+| Effect UI 9a74c82 | 2.2 | 2.2 | 153 KiB | 437 ms | 209 ms | 54 ms | 0 | 0 |
+| Xote 7.3.1 | 1.0 | 1.0 | 72 KiB | 464 ms | 147 ms | 46 ms | 0 | 0 |
 <!-- results-table:end -->
 
-Run-to-run spread is wider than in November: the interquartile range per page
-is 8 to 13 ms for LCP and 9 to 24 ms for INP while loading. LCP gaps of 20 ms
+Run-to-run spread is wider than in December: the interquartile range per page
+is 14 to 19 ms for LCP and 14 to 44 ms for INP while loading. LCP gaps of 20 ms
 or more still sit outside that spread. INP while loading gaps under about
 25 ms do not.
 
@@ -71,47 +72,51 @@ widget pages behave differently, so here is the split:
 <!-- split-table:start -->
 | Framework | Content pages: JS / CSS requests, JS gzip | Widget pages: JS / CSS requests, JS gzip |
 | --- | --- | --- |
-| Next.js | 6 / 3, 138 KiB | 7 / 3, 141 KiB |
-| Vinext | 8 / 4, 156 KiB | 12 / 8, 159 KiB |
-| TanStack Start | 2 / 2, 121 KiB | 5 / 6, 124 KiB |
+| Next.js | 6 / 3, 140 KiB | 7 / 3, 142 KiB |
+| Vinext | 8 / 4, 154 KiB | 12 / 8, 157 KiB |
+| TanStack Start | 2 / 2, 123 KiB | 5 / 6, 126 KiB |
 | React Router | 6 / 3, 119 KiB | 9 / 7, 122 KiB |
-| Astro | 15 / 0, 73 KiB | 20 / 0, 75 KiB |
+| Astro | 15 / 0, 72 KiB | 20 / 0, 75 KiB |
 | Effect UI | 1 / 1, 151 KiB | 5 / 5, 155 KiB |
-| Xote | 1 / 1, 74 KiB | 1 / 1, 74 KiB |
+| Xote | 1 / 1, 72 KiB | 1 / 1, 72 KiB |
 <!-- split-table:end -->
 
 Things worth noticing:
 
-- **INP after load stays short.** Next.js and Xote average 32 ms, the lowest
-  value this setup produces for a tap (the Event Timing API reports in 8 ms
-  steps). The others average 33 to 40 ms. Two pages sit higher than that:
-  Astro's article pages take 56 ms to submit the newsletter, and Effect UI's
-  blog index takes 64 ms on a paginator tap.
+- **INP after load rose for every framework.** Averages sit at 46 to 54 ms,
+  against 32 to 40 ms in December. The Event Timing API reports in 8 ms
+  steps, and this run used Chromium 161 (December used 159). Two pages sit
+  higher than the averages: Astro's article pages take 56 ms, and Effect UI's
+  blog index takes 96 ms on a paginator tap.
 - **INP while loading still separates them.** Astro and vinext are the
-  quickest, at 34 and 46 ms. TanStack Start, Xote, React Router and Next.js
-  hold the main thread for 122 to 176 ms as they hydrate. Effect UI is the
-  slowest this run, at 215 ms. In November that was Next.js, at 198 ms, and
-  Effect UI was 144 ms.
+  quickest, at 14 and 31 ms. TanStack Start, Xote, React Router and Next.js
+  hold the main thread for 118 to 166 ms as they hydrate. Effect UI is the
+  slowest this run, at 209 ms. In December that was also Effect UI, at 215 ms.
 - **Astro** ships the least JS of the React-based apps and paints first: the
   HTML has its CSS inlined and nothing blocks rendering, while each island
-  then loads its own small module (hence the most JS requests).
+  then loads its own small module (hence the most JS requests). Its LCP is
+  294 ms this run, against 256 ms in December; every framework's LCP moved
+  up by about 30 to 45 ms on this machine.
 - **Effect UI** ships the most JS after vinext: about 151 KiB of runtime
   (Effect, its Schema and HTTP modules, and the framework) on every page, in
   one chunk. It splits per page like the React frameworks: a generated page
-  adds its own chunk and its widgets, about 4 KiB.
+  adds its own chunk and its widgets, about 4 KiB. The snapshot is still
+  commit `9a74c82`; `effect` moved from 4.1.7 to 4.2.3, and the average JS
+  went from 152 KiB to 153 KiB.
 - **Xote** ships one bundle with every page and all 312 widgets, so its JS
   grows with the size of the site, not the page. It is still the smallest
-  bundle here (ReScript and signals).
+  bundle here (ReScript and signals), at 72 KiB after 7.3.1.
 - **The React frameworks** split per route and only load the widgets a page
-  uses: about 3 KiB more on widget pages.
+  uses: about 2 to 3 KiB more on widget pages.
 - **Next.js** groups a route's client components into one chunk, but ships
   the CSS of all widgets on every page (10.8 KiB gzip of CSS, against about
-  3.5 KiB in the other React apps).
+  3.5 KiB in the other React apps). JS went from 139 KiB to 141 KiB with
+  16.5.3.
 - **React Router 8** ships about 4 KiB more JS than 7.18.4 did, all in its
   own runtime (the router chunk and the client entry); the React chunk is a
-  little smaller.
+  little smaller. 8.5.5 still averages 120 KiB.
 - **Vinext** splits the most among the React frameworks: one more JS and CSS
-  file per widget group.
+  file per widget group. JS went from 157 KiB to 155 KiB with 1.4.9.
 - **Next.js and vinext** prefetch the routes linked in the viewport after the
   page has loaded: RSC payloads (the data column) and, for widget pages, their
   JS. That doesn't delay the page, so it's reported separately.
@@ -329,7 +334,7 @@ per-page breakdown, plus a sample list of every request for the first run.
   from. Using `client:visible` or `client:idle` for below-the-fold widgets,
   as most Astro sites would, would load less at first.
 - **Xote**: two workarounds for hydration issues found in 7.1.0 are still in
-  place under 7.2.0 (whether 7.2.0 still needs them is untested), both commented in
+  place under 7.3.1 (whether 7.3.1 still needs them is untested), both commented in
   `apps/xote/src/Ui.res`: static empty content is an empty array rather than
   `View.null()`, and conditionals that start out empty are written as an
   explicit `View.tracked` block.

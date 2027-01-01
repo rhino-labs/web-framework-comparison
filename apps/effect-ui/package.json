@@ -17,11 +17,11 @@
     "@bench/content": "workspace:*",
     "@bench/react-ui": "workspace:*",
     "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c82",
-    "effect": "^4.1.7"
+    "effect": "^4.2.3"
   },
   "devDependencies": {
-    "@types/node": "^24.19.4",
+    "@types/node": "^24.19.5",
     "typescript": "^5.9.3",
-    "vite": "^8.4.0"
+    "vite": "^8.4.6"
   }
 }
