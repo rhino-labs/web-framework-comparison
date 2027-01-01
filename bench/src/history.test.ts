@@ -31,6 +31,10 @@ test('version specs keep their prefix, and the Effect snapshot keeps its URL', (
     specFor('https://pkg.pr.new/Effect-TS/ui/@effect/ui@33dbab6', 'abc1234', 'effect-snapshot'),
     'https://pkg.pr.new/Effect-TS/ui/@effect/ui@abc1234',
   )
+  assert.equal(
+    specFor('https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c82', '9a74c82', 'effect-snapshot'),
+    'https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c82',
+  )
 })
 
 test('the Effect UI sha in targets.ts round-trips', () => {
@@ -40,6 +44,7 @@ test('the Effect UI sha in targets.ts round-trips', () => {
   const next = replaceEffectVersion(source, 'abc1234')
   assert.equal(effectVersionIn(next), 'abc1234')
   assert.equal(next.includes(`version: '${sha}'`), false)
+  assert.equal(effectVersionIn(replaceEffectVersion(source, sha)), sha)
 })
 
 test('axes leave headroom above the largest point', () => {
